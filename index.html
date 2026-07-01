@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Speedrun Studio</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Codex Community Meetup London</p>
+          <h1>Codex Speedrun Studio</h1>
+          <p class="hero-copy">Turn one rough idea into a focused 45-minute build plan, Codex prompt, demo script, pitch, and ship checklist.</p>
+          <div class="proof-strip" aria-label="Demo proof points">
+            <span><strong>45</strong> min sprint</span>
+            <span><strong>5</strong> launch assets</span>
+            <span><strong>0</strong> dependencies</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="ghost-button" id="randomIdeaBtn" type="button">High-impact idea</button>
+          <button class="primary-button" id="generateBtn" type="button">Generate plan</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="control-panel">
+          <label for="ideaInput">Build idea</label>
+          <textarea id="ideaInput" placeholder="Example: A meetup tool that turns any product idea into a demo-ready Codex build plan."></textarea>
+
+          <div class="timer-card">
+            <div class="timer-topline">
+              <span id="phaseLabel">Plan</span>
+              <span id="timeRemaining">45:00</span>
+            </div>
+            <div class="phase-track" aria-label="Build phases">
+              <span class="phase active" data-phase="Plan">Plan</span>
+              <span class="phase" data-phase="Build">Build</span>
+              <span class="phase" data-phase="Polish">Polish</span>
+              <span class="phase" data-phase="Demo">Demo</span>
+            </div>
+            <div class="timer-actions">
+              <button id="startTimerBtn" type="button">Start</button>
+              <button id="pauseTimerBtn" type="button">Pause</button>
+              <button id="resetTimerBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="storage-row">
+            <button id="saveBtn" type="button">Save</button>
+            <button id="loadBtn" type="button">Load</button>
+            <button id="demoModeBtn" type="button">Demo Mode</button>
+          </div>
+          <p class="status-line" id="statusLine">Tip: press Ctrl+Enter to generate.</p>
+        </aside>
+
+        <section class="output-grid" id="outputGrid">
+          <article class="panel feature-panel">
+            <div class="panel-heading">
+              <span>45-minute build plan</span>
+              <button class="copy-btn" data-copy="planOutput" type="button">Copy</button>
+            </div>
+            <div class="structured-output timeline" id="planOutput"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <span>Generated Codex prompt</span>
+              <button class="copy-btn" data-copy="promptOutput" type="button">Copy</button>
+            </div>
+            <pre id="promptOutput"></pre>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <span>Demo script</span>
+              <button class="copy-btn" data-copy="demoOutput" type="button">Copy</button>
+            </div>
+            <div class="structured-output" id="demoOutput"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <span>Judge-friendly pitch</span>
+              <button class="copy-btn" data-copy="pitchOutput" type="button">Copy</button>
+            </div>
+            <div class="structured-output" id="pitchOutput"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <span>Ship checklist</span>
+              <button class="copy-btn" data-copy="checklistOutput" type="button">Copy</button>
+            </div>
+            <div class="structured-output checklist" id="checklistOutput"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <section class="demo-overlay" id="demoOverlay" aria-hidden="true">
+      <button class="close-demo" id="closeDemoBtn" type="button" aria-label="Close demo mode">Close</button>
+      <div class="demo-stage">
+        <p class="eyebrow">Live Demo Mode</p>
+        <h2 id="demoTitle">Codex Speedrun Studio</h2>
+        <p id="demoSubtitle">A launch console for turning one idea into a credible meetup demo in 45 minutes.</p>
+        <div class="demo-metrics">
+          <span><strong id="demoPhase">Plan</strong> phase</span>
+          <span><strong id="demoTimer">45:00</strong> left</span>
+          <span><strong>Demo</strong> ready</span>
+        </div>
+        <div class="demo-slide" id="demoSlide"></div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
